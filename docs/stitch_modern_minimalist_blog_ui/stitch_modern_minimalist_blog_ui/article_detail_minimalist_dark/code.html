@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "secondary-fixed-dim": "#c0c7d6",
+                  "surface-container": "#eeeeee",
+                  "secondary-container": "#dce2f3",
+                  "surface-dim": "#dadada",
+                  "on-tertiary-container": "#848484",
+                  "on-tertiary": "#ffffff",
+                  "background": "#f9f9f9",
+                  "on-tertiary-fixed": "#1b1b1b",
+                  "primary": "#000000",
+                  "on-tertiary-fixed-variant": "#474747",
+                  "on-secondary-fixed": "#151c27",
+                  "primary-fixed-dim": "#c6c6c6",
+                  "on-surface-variant": "#4c4546",
+                  "on-primary": "#ffffff",
+                  "inverse-surface": "#303030",
+                  "secondary-fixed": "#dce2f3",
+                  "tertiary-fixed-dim": "#c6c6c6",
+                  "on-secondary": "#ffffff",
+                  "on-secondary-container": "#5e6572",
+                  "on-error-container": "#93000a",
+                  "tertiary-fixed": "#e2e2e2",
+                  "surface-variant": "#e2e2e2",
+                  "surface": "#f9f9f9",
+                  "surface-container-low": "#f3f3f3",
+                  "surface-container-highest": "#e2e2e2",
+                  "outline": "#7e7576",
+                  "on-surface": "#1b1b1b",
+                  "inverse-on-surface": "#f1f1f1",
+                  "error": "#ba1a1a",
+                  "surface-tint": "#5e5e5e",
+                  "primary-fixed": "#e2e2e2",
+                  "outline-variant": "#cfc4c5",
+                  "on-primary-fixed": "#1b1b1b",
+                  "on-error": "#ffffff",
+                  "on-background": "#1b1b1b",
+                  "surface-container-lowest": "#ffffff",
+                  "surface-bright": "#f9f9f9",
+                  "secondary": "#585f6c",
+                  "tertiary": "#000000",
+                  "surface-container-high": "#e8e8e8",
+                  "on-primary-fixed-variant": "#474747",
+                  "error-container": "#ffdad6",
+                  "inverse-primary": "#c6c6c6",
+                  "on-secondary-fixed-variant": "#404754",
+                  "tertiary-container": "#1b1b1b",
+                  "primary-container": "#1b1b1b",
+                  "on-primary-container": "#848484"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "lg": "32px",
+                  "container_max": "768px",
+                  "md": "24px",
+                  "sm": "16px",
+                  "xs": "8px",
+                  "xl": "64px"
+          },
+          "fontFamily": {
+                  "label": ["Inter"],
+                  "body-md": ["Inter"],
+                  "body-lg": ["Inter"],
+                  "h2": ["Inter"],
+                  "h1": ["Inter"],
+                  "body-sm": ["Inter"],
+                  "h3": ["Inter"],
+                  "mono": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {
+                  "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                  "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                  "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                  "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                  "h3": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #0f0f0f;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .prose code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+      background-color: #1a1a1a;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+    }
+    .prose pre {
+      background-color: #161616;
+      border: 1px solid #333333;
+      padding: 1.5rem;
+      overflow-x: auto;
+      border-radius: 4px;
+      margin-bottom: 2rem;
+    }
+    .prose blockquote {
+      border-left: 2px solid #ffffff;
+      padding-left: 1.5rem;
+      font-style: italic;
+      color: #a0a0a0;
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+<body class="antialiased">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-background docked full-width top-0 sticky z-50 border-b border-outline-variant dark:border-outline flat no shadows transition-all duration-200 ease-in-out">
+<nav class="max-w-container_max mx-auto flex items-center justify-between px-md py-sm">
+<div class="font-h3 text-h3 font-bold text-primary dark:text-on-primary-fixed tracking-tight">
+        DevBlog
+      </div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-primary dark:text-on-primary-fixed font-bold border-b-2 border-primary dark:border-on-primary-fixed pb-1" href="#">Articles</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Tags</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">About</a>
+</div>
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-primary dark:text-on-primary-fixed hover:opacity-80 transition-opacity" data-icon="dark_mode">
+          dark_mode
+        </button>
+</div>
+</nav>
+</header>
+<!-- Main Content Area -->
+<main class="max-w-[700px] mx-auto px-md py-xl">
+<!-- Article Header -->
+<header class="mb-xl">
+<div class="flex items-center gap-xs mb-sm">
+<span class="font-label text-label text-on-tertiary-container uppercase tracking-widest">Engineering</span>
+<span class="text-on-tertiary-container">•</span>
+<span class="font-label text-label text-on-tertiary-container">Nov 24, 2024</span>
+</div>
+<h1 class="font-h1 text-h1 text-on-primary dark:text-on-primary-fixed mb-sm">
+        Building Robust Design Systems for Developer-Centric Interfaces
+      </h1>
+<div class="flex items-center gap-md font-body-sm text-body-sm text-on-tertiary-container">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+<span>12 min read</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+<span>1.4k views</span>
+</div>
+</div>
+</header>
+<!-- Featured Image -->
+<div class="mb-xl rounded-lg overflow-hidden border border-outline dark:border-outline">
+<img alt="Architecture visualization" class="w-full h-auto grayscale-[0.2] contrast-[1.1]" src="https://lh3.googleusercontent.com/aida/ADBb0uhenDRbMmjcJ2w_l6ng8ohSQvoX0ap3EovHdfl8fSBckS6WVM490f96ufcOeIb7ERFbdseptls1gWuzN86fRDY9IlEfZYXauobIUydnpqOEsn-PGKk8QT8AjLG-CplS_n6RjK_KcQh4zxVcNSW1phL26pgUS0t9jHJkR929zQWKNI44GrZL62lnGu8Qn7UtT9tWOEFCYRBNtmq2t8QvaQLff_5p33nB-sTzknOw1GLXgCPSx8H4P_8GytaG"/>
+</div>
+<!-- Article Content -->
+<article class="prose dark:prose-invert max-w-none">
+<p class="font-body-lg text-body-lg text-on-secondary-fixed-dim mb-lg leading-relaxed">
+        The challenge of building tools for developers is balancing information density with aesthetic clarity. In this article, we explore the methodology behind creating a minimalist, performance-first UI that stays out of the way of the user's workflow.
+      </p>
+<h2 class="font-h2 text-h2 text-on-primary-fixed mt-xl mb-md">The Philosophy of Minimalism</h2>
+<p class="font-body-md text-body-md text-on-tertiary-container mb-md">
+        Minimalism in developer tools isn't just about removing buttons. It's about reducing the cognitive load required to parse complex data structures. We achieve this through strict adherence to a monochromatic palette and an 8-point grid system that ensures spatial consistency.
+      </p>
+<blockquote class="my-lg">
+        "A designer knows he has achieved perfection not when there is nothing left to add, but when there is nothing left to take away."
+      </blockquote>
+<h3 class="font-h3 text-h3 text-on-primary-fixed mt-lg mb-sm">Implementing Tonal Depth</h3>
+<p class="font-body-md text-body-md text-on-tertiary-container mb-lg">
+        Instead of shadows, we use 1px hairline strokes and subtle tonal shifts between #0f0f0f (background) and #1a1a1a (surface containers). This creates a flat but structured visual hierarchy.
+      </p>
+<!-- Code Block Example -->
+<pre class="font-mono text-body-sm text-on-primary-fixed-variant mb-lg"><span class="text-secondary">const</span> <span class="text-on-secondary-container">designSystem</span> = {
+  <span class="text-on-tertiary-container">spacing</span>: <span class="text-on-error-container">"8px"</span>,
+  <span class="text-on-tertiary-container">palette</span>: {
+    <span class="text-on-tertiary-container">background</span>: <span class="text-on-error-container">"#0f0f0f"</span>,
+    <span class="text-on-tertiary-container">surface</span>: <span class="text-on-error-container">"#1a1a1a"</span>,
+    <span class="text-on-tertiary-container">border</span>: <span class="text-on-error-container">"rgba(255, 255, 255, 0.1)"</span>
+  }
+};</pre>
+<p class="font-body-md text-body-md text-on-tertiary-container mb-md">
+        As seen in the code block above, high contrast syntax highlighting ensures readability without distracting from the surrounding text. We prioritize monochromatic shades for structural code and reserved colors only for essential syntax primitives.
+      </p>
+<h2 class="font-h2 text-h2 text-on-primary-fixed mt-xl mb-md">Future Considerations</h2>
+<p class="font-body-md text-body-md text-on-tertiary-container mb-md">
+        The evolution of this system will focus on micro-interactions. Specifically, how hover states can communicate state changes through subtle opacity shifts rather than jarring color transformations.
+      </p>
+</article>
+<!-- Post Navigation -->
+<div class="mt-xl pt-lg border-t border-outline dark:border-outline flex justify-between items-center">
+<div class="flex flex-col gap-xs">
+<span class="font-label text-label text-on-tertiary-container uppercase">Previous</span>
+<a class="font-body-md text-body-md text-on-primary-fixed font-bold hover:underline" href="#">State Management in 2024</a>
+</div>
+<div class="flex flex-col items-end gap-xs">
+<span class="font-label text-label text-on-tertiary-container uppercase">Next</span>
+<a class="font-body-md text-body-md text-on-primary-fixed font-bold hover:underline" href="#">API Design Patterns</a>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-background full-width bottom-0 border-t border-outline-variant dark:border-outline mt-xl transition-colors duration-200">
+<div class="max-w-container_max mx-auto flex flex-col md:flex-row justify-between items-center py-lg px-md gap-sm">
+<div class="font-h3 text-h3 font-bold text-primary dark:text-on-primary-fixed">
+        DevBlog
+      </div>
+<div class="flex gap-lg font-label text-label">
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Privacy</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">RSS</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">GitHub</a>
+</div>
+<div class="font-label text-label text-on-surface-variant dark:text-on-tertiary-container">
+        © 2024 Developer. Built for clarity.
+      </div>
+</div>
+</footer>
+</body></html>

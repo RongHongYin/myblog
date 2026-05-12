@@ -1,0 +1,206 @@
+/* Stitch “Technical Minimalist” — from docs/stitch_modern_minimalist_blog_ui */
+
+/* 自托管苹方：apps/web/public/fonts/PingFang-*.ttf → /fonts/… */
+@font-face {
+  font-family: "PingFang SC Web";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/fonts/PingFang-ExtraLight.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PingFang SC Web";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/PingFang-Light.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PingFang SC Web";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/PingFang-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PingFang SC Web";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/PingFang-Medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PingFang SC Web";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/PingFang-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "PingFang SC Web";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/PingFang-Heavy.ttf") format("truetype");
+}
+
+:root {
+  --stitch-primary: #000000;
+  --stitch-on-primary: #ffffff;
+  --stitch-background: #ffffff;
+  --stitch-surface: #f9f9f9;
+  --stitch-on-surface: #1b1b1b;
+  --stitch-on-surface-variant: #4c4546;
+  --stitch-outline-variant: #f0f0f0;
+  --stitch-outline: #7e7576;
+  --stitch-surface-container-low: #f3f3f3;
+  --stitch-surface-container: #eeeeee;
+  --stitch-surface-container-high: #e8e8e8;
+  --stitch-on-tertiary-container: #848484;
+  --stitch-primary-fixed-dim: #c6c6c6;
+  /* 正文字号与版心（与阅读向排版一致） */
+  --text-main: 17px;
+  --text-small: 14px;
+  --text-footer: 13px;
+  --line-main: 1.9;
+  /** 正文栏最佳宽度（文章详情内 `.post-readable`） */
+  --content-width: 760px;
+  /** 全站顶栏 / 页脚 / `.stitch-content` 横版心（≈ Tailwind max-w-7xl） */
+  --layout-shell-max: 80rem;
+  --container-max: var(--layout-shell-max);
+  --text-h1: 42px;
+  --text-h2: 26px;
+  --text-h3: 22px;
+  --stitch-radius: 8px;
+  --stitch-radius-lg: 12px;
+  --font-label-size: 12px;
+  --font-label-tracking: 0.05em;
+  /* Inter 优先（与极简落地页一致），中文回退苹方 */
+  --font-sans: "Inter", "PingFang SC Web", "PingFang SC", "PingFang TC", "MiSans", "Microsoft YaHei", "微软雅黑", "SimHei",
+    "黑体", "Heiti SC", "Heiti TC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html.dark {
+  --stitch-primary: #fafafa;
+  --stitch-on-primary: #0f0f0f;
+  --stitch-background: #0f0f0f;
+  --stitch-surface: #141414;
+  --stitch-on-surface: #f1f1f1;
+  --stitch-on-surface-variant: #a8a3a4;
+  --stitch-outline-variant: #2a2a2a;
+  --stitch-outline: #8b8485;
+  --stitch-surface-container-low: #1a1a1a;
+  --stitch-surface-container: #1f1f1f;
+  --stitch-surface-container-high: #242424;
+  --stitch-on-tertiary-container: #9ca3af;
+  --stitch-primary-fixed-dim: #404040;
+}
+
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  /* 避免短页/长页切换时滚动条出现导致版心横向偏移，减轻顶栏「抖动」感 */
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--stitch-background);
+  color: var(--stitch-on-surface);
+  font-size: var(--text-main);
+  line-height: var(--line-main);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  text-rendering: optimizeLegibility;
+}
+
+h1 {
+  font-size: var(--text-h1);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: 1.35;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin-bottom: 1.6em;
+}
+
+nav {
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+/* 路由页主栏：与顶栏 / 页脚同横版心；左右留白仿 Tailwind px-6 md:px-12 */
+.stitch-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 4rem 1.5rem;
+  min-height: 60vh;
+}
+
+@media (min-width: 768px) {
+  .stitch-content {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+pre code {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: 1.75;
+}
+
+/* Material Symbols (Outlined) — class matches Stitch HTML */
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined", sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--stitch-primary-fixed-dim);
+  color: var(--stitch-on-surface);
+}

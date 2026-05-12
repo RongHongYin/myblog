@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "primary": "#000000",
+                    "surface-container-highest": "#e2e2e2",
+                    "primary-fixed": "#e2e2e2",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#1b1b1b",
+                    "on-surface": "#1b1b1b",
+                    "surface-container-high": "#e8e8e8",
+                    "on-background": "#1b1b1b",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eeeeee",
+                    "secondary-container": "#dce2f3",
+                    "surface": "#f9f9f9",
+                    "surface-bright": "#f9f9f9",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#c0c7d6",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "on-surface-variant": "#4c4546",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#7e7576",
+                    "surface-dim": "#dadada",
+                    "inverse-primary": "#c6c6c6",
+                    "on-secondary-fixed": "#151c27",
+                    "surface-variant": "#e2e2e2",
+                    "surface-container-low": "#f3f3f3",
+                    "on-primary-fixed": "#1b1b1b",
+                    "on-tertiary-container": "#848484",
+                    "tertiary": "#000000",
+                    "on-secondary-fixed-variant": "#404754",
+                    "secondary-fixed": "#dce2f3",
+                    "tertiary-fixed": "#e2e2e2",
+                    "inverse-surface": "#303030",
+                    "secondary": "#585f6c",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#c6c6c6",
+                    "inverse-on-surface": "#f1f1f1",
+                    "on-primary-container": "#848484",
+                    "on-error": "#ffffff",
+                    "background": "#0f0f0f",
+                    "outline-variant": "#cfc4c5",
+                    "surface-tint": "#5e5e5e",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-secondary-container": "#5e6572",
+                    "on-tertiary-fixed": "#1b1b1b",
+                    "primary-container": "#1b1b1b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container_max": "768px",
+                    "xl": "64px",
+                    "sm": "16px",
+                    "lg": "32px",
+                    "xs": "8px",
+                    "md": "24px"
+            },
+            "fontFamily": {
+                    "label": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h2": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h3": ["Inter"],
+                    "body-md": ["Inter"],
+                    "mono": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .code-block {
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #161616;
+        }
+        .article-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            background-color: #161616;
+        }
+    </style>
+</head>
+<body class="bg-background text-white font-body-md">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#0f0f0f]/80 backdrop-blur-md border-b border-outline-variant/10">
+<div class="max-w-container_max mx-auto flex items-center justify-between px-md py-sm">
+<a class="font-h3 text-h3 font-bold text-white tracking-tight" href="#">DevBlog</a>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="font-body-md text-body-md text-white font-bold border-b-2 border-white pb-1 transition-all duration-200" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-tertiary-container hover:text-white transition-colors transition-all duration-200" href="#">Articles</a>
+<a class="font-body-md text-body-md text-on-tertiary-container hover:text-white transition-colors transition-all duration-200" href="#">Tags</a>
+<a class="font-body-md text-body-md text-on-tertiary-container hover:text-white transition-colors transition-all duration-200" href="#">About</a>
+</nav>
+<div class="flex items-center gap-sm">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-on-tertiary-container text-[20px]">search</span>
+<input class="bg-[#161616] border border-outline-variant/20 rounded-lg pl-9 pr-3 py-1.5 text-body-sm font-body-sm focus:outline-none focus:border-white transition-colors w-40 lg:w-48" placeholder="Search..." type="text"/>
+</div>
+<button class="p-2 hover:bg-white/5 rounded-full transition-opacity hover:opacity-80">
+<span class="material-symbols-outlined text-[22px]">dark_mode</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-xl">
+<!-- Hero Section -->
+<section class="max-w-container_max mx-auto px-md py-xl grid md:grid-cols-2 items-center gap-lg">
+<div class="flex flex-col gap-md">
+<h1 class="font-h1 text-h1 text-white leading-tight">Hi, I’m Developer 👋</h1>
+<p class="font-body-lg text-body-lg text-on-tertiary-container leading-relaxed">
+                    Building robust digital experiences through minimal design and efficient code. I write about React, system architecture, and the future of web development.
+                </p>
+<div class="flex items-center gap-sm mt-xs">
+<button class="bg-white text-black font-label text-label px-lg py-md rounded-lg hover:opacity-90 transition-opacity">
+                        View Articles
+                    </button>
+<button class="border border-outline-variant/30 text-white font-label text-label px-lg py-md rounded-lg hover:bg-white/5 transition-colors">
+                        About Me
+                    </button>
+</div>
+</div>
+<div class="hidden md:block">
+<div class="aspect-square rounded-xl overflow-hidden grayscale border border-outline-variant/20">
+<img alt="Developer Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNVsXkHo4WRMjN2Uh1LrQigmPrF5bgnfoRdSmt1JNHIntfL7vz8aG2Lx2OD79svWVTXZuR616VPeaJDrAzGebF697aUG5jN-GeKEvKEdmWrnQ2oenrGl8zgIykNZ_lPzNJCJN1YfQHMpT21AsKjfql3ddSwa-0VIcb24fTDmTfGjLHKJUoku_zJ1st3-lnwjsUYpZCUq-KOZN6xb6hzJVq1ON9H6K5E67ZdGtpiD4MvOY2uYUrlyp6Kk3V4lB2atOjjh261yKjg4uE"/>
+</div>
+</div>
+</section>
+<!-- Main Content & Sidebar -->
+<section class="max-w-container_max mx-auto px-md py-lg flex flex-col lg:flex-row gap-xl">
+<!-- Articles List -->
+<div class="flex-1 flex flex-col gap-lg">
+<h2 class="font-h2 text-h2 text-white border-b border-outline-variant/10 pb-md">Latest Articles</h2>
+<div class="flex flex-col gap-sm">
+<!-- Article 1 -->
+<article class="article-card p-md border border-outline-variant/10 rounded-lg transition-all duration-200 ease-in-out group">
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-label text-label text-on-tertiary-container">Oct 24, 2023</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant/30"></span>
+<span class="font-label text-label text-on-tertiary-container">12 min read</span>
+</div>
+<h3 class="font-h3 text-h3 font-bold text-white mb-xs group-hover:text-primary-fixed-dim transition-colors">Mastering Server Components in Next.js 14</h3>
+<p class="font-body-md text-body-md text-on-tertiary-container line-clamp-3 mb-md">
+                            Exploring the deep internals of React Server Components and how they revolutionize data fetching in modern web applications. We dive into the architecture and performance benchmarks.
+                        </p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-[#161616] text-white px-3 py-1 rounded-full text-label font-label border border-outline-variant/10">Next.js</span>
+<span class="bg-[#161616] text-white px-3 py-1 rounded-full text-label font-label border border-outline-variant/10">React</span>
+<span class="bg-[#161616] text-white px-3 py-1 rounded-full text-label font-label border border-outline-variant/10">TypeScript</span>
+</div>
+</article>
+<!-- Article 2 -->
+<article class="article-card p-md border border-outline-variant/10 rounded-lg transition-all duration-200 ease-in-out group">
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-label text-label text-on-tertiary-container">Oct 18, 2023</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant/30"></span>
+<span class="font-label text-label text-on-tertiary-container">8 min read</span>
+</div>
+<h3 class="font-h3 text-h3 font-bold text-white mb-xs group-hover:text-primary-fixed-dim transition-colors">The Future of CSS: Container Queries</h3>
+<p class="font-body-md text-body-md text-on-tertiary-container line-clamp-3 mb-md">
+                            Responsive design is shifting from viewport-based to component-based. Learn how to leverage container queries to build truly modular UI systems that adapt to any space.
+                        </p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-[#161616] text-white px-3 py-1 rounded-full text-label font-label border border-outline-variant/10">CSS</span>
+<span class="bg-[#161616] text-white px-3 py-1 rounded-full text-label font-label border border-outline-variant/10">Design Systems</span>
+</div>
+</article>
+<!-- Article 3 -->
+<article class="article-card p-md border border-outline-variant/10 rounded-lg transition-all duration-200 ease-in-out group">
+<div class="flex items-center gap-sm mb-xs">
+<span class="font-label text-label text-on-tertiary-container">Sep 30, 2023</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant/30"></span>
+<span class="font-label text-label text-on-tertiary-container">15 min read</span>
+</div>
+<h3 class="font-h3 text-h3 font-bold text-white mb-xs group-hover:text-primary-fixed-dim transition-colors">Architecting Scalable TypeScript Monorepos</h3>
+<p class="font-body-md text-body-md text-on-tertiary-container line-clamp-3 mb-md">
+                            A comprehensive guide on setting up Turborepo with TypeScript, including shared configurations, internal package management, and optimized CI/CD pipelines.
+                        </p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-[#161616] text-white px-3 py-1 rounded-full text-label font-label border border-outline-variant/10">TypeScript</span>
+<span class="bg-[#161616] text-white px-3 py-1 rounded-full text-label font-label border border-outline-variant/10">DevOps</span>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-center gap-xs py-lg">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant/10 hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-white text-black font-label text-label">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant/10 hover:bg-white/5 transition-colors font-label text-label">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant/10 hover:bg-white/5 transition-colors font-label text-label">3</button>
+<span class="px-2 text-on-tertiary-container">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant/10 hover:bg-white/5 transition-colors font-label text-label">8</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant/10 hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Sidebar -->
+<aside class="w-full lg:w-[280px] flex flex-col gap-xl">
+<!-- About Sidebar Section -->
+<div class="flex flex-col gap-sm">
+<h4 class="font-label text-label text-on-tertiary-container uppercase tracking-widest border-b border-outline-variant/10 pb-xs mb-xs">About Me</h4>
+<div class="flex items-start gap-sm">
+<div class="w-16 h-16 rounded-full overflow-hidden border border-outline-variant/20 shrink-0">
+<img class="w-full h-full object-cover grayscale" data-alt="A professional headshot of a developer in a dark studio setting. The lighting is dramatic and low-key, with soft rim light highlighting their profile. They wear a simple black t-shirt against a dark charcoal background, embodying a minimalist and high-end tech professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFmTve7926uUqSlmqTSgqOE-wCNl2sjnLXXKXf8BulyCLuok2889HID20L7SrJJMeabBMFf76gblfTiRTuny4N0LAvTJ-ii6G_d5tlE36TDp3Ko1xH4-g7F0LTMXaFTC5W-MbfrVMhaVzzqUIjr6zl2DHU1PS4_myqjMDCdcBFofrPl8dN2NcMpuWXKniPvaZnql6H0qC_15ICwic0KtRGAyR2YE1qbJRuFMcXPwraj-jyZnDFZoRe_yLzFNBDpJ5MviDvzpWLR48D"/>
+</div>
+<div class="flex flex-col">
+<p class="font-body-sm text-body-sm text-white font-bold">John Dev</p>
+<p class="font-body-sm text-body-sm text-on-tertiary-container">Software Architect &amp; Technical Writer.</p>
+</div>
+</div>
+<div class="flex gap-sm mt-xs">
+<a class="text-on-tertiary-container hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+</a>
+<a class="text-on-tertiary-container hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">rss_feed</span>
+</a>
+<a class="text-on-tertiary-container hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">alternate_email</span>
+</a>
+</div>
+</div>
+<!-- Tag Cloud -->
+<div class="flex flex-col gap-sm">
+<h4 class="font-label text-label text-on-tertiary-container uppercase tracking-widest border-b border-outline-variant/10 pb-xs mb-xs">Top Tags</h4>
+<div class="flex flex-wrap gap-xs">
+<button class="bg-[#161616] hover:bg-white/5 border border-outline-variant/10 px-sm py-1.5 rounded-lg text-body-sm font-body-sm text-on-tertiary-container transition-colors">TypeScript</button>
+<button class="bg-[#161616] hover:bg-white/5 border border-outline-variant/10 px-sm py-1.5 rounded-lg text-body-sm font-body-sm text-on-tertiary-container transition-colors">React</button>
+<button class="bg-[#161616] hover:bg-white/5 border border-outline-variant/10 px-sm py-1.5 rounded-lg text-body-sm font-body-sm text-on-tertiary-container transition-colors">Node.js</button>
+<button class="bg-[#161616] hover:bg-white/5 border border-outline-variant/10 px-sm py-1.5 rounded-lg text-body-sm font-body-sm text-on-tertiary-container transition-colors">AWS</button>
+<button class="bg-[#161616] hover:bg-white/5 border border-outline-variant/10 px-sm py-1.5 rounded-lg text-body-sm font-body-sm text-on-tertiary-container transition-colors">Rust</button>
+<button class="bg-[#161616] hover:bg-white/5 border border-outline-variant/10 px-sm py-1.5 rounded-lg text-body-sm font-body-sm text-on-tertiary-container transition-colors">Tailwind</button>
+</div>
+</div>
+<!-- Recent Posts -->
+<div class="flex flex-col gap-sm">
+<h4 class="font-label text-label text-on-tertiary-container uppercase tracking-widest border-b border-outline-variant/10 pb-xs mb-xs">Recent Posts</h4>
+<div class="flex flex-col gap-md">
+<a class="group" href="#">
+<span class="block font-label text-[10px] text-on-tertiary-container uppercase mb-1">Oct 12</span>
+<span class="block font-body-sm text-body-sm text-white group-hover:text-primary-fixed-dim transition-colors font-medium">Why I switched from VS Code to Neovim</span>
+</a>
+<a class="group" href="#">
+<span class="block font-label text-[10px] text-on-tertiary-container uppercase mb-1">Oct 05</span>
+<span class="block font-body-sm text-body-sm text-white group-hover:text-primary-fixed-dim transition-colors font-medium">Building a custom ORM with TypeScript</span>
+</a>
+<a class="group" href="#">
+<span class="block font-label text-[10px] text-on-tertiary-container uppercase mb-1">Sep 24</span>
+<span class="block font-body-sm text-body-sm text-white group-hover:text-primary-fixed-dim transition-colors font-medium">The performance impact of CSS-in-JS</span>
+</a>
+</div>
+</div>
+</aside>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background border-t border-outline-variant/10 mt-xl">
+<div class="max-w-container_max mx-auto flex flex-col md:flex-row justify-between items-center py-lg px-md gap-sm">
+<div class="flex flex-col md:items-start items-center gap-xs">
+<span class="font-h3 text-h3 font-bold text-white">DevBlog</span>
+<p class="font-label text-label text-on-tertiary-container">© 2024 Developer. Built for clarity.</p>
+</div>
+<div class="flex gap-lg">
+<a class="font-label text-label text-on-tertiary-container hover:text-white transition-colors transition-all duration-200" href="#">Privacy</a>
+<a class="font-label text-label text-on-tertiary-container hover:text-white transition-colors transition-all duration-200" href="#">RSS</a>
+<a class="font-label text-label text-on-tertiary-container hover:text-white transition-colors transition-all duration-200" href="#">GitHub</a>
+</div>
+</div>
+</footer>
+</body></html>

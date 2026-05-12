@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Articles - DevBlog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#dce2f3",
+                        "on-tertiary-container": "#848484",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "surface-tint": "#5e5e5e",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e2e2e2",
+                        "error": "#ba1a1a",
+                        "secondary": "#585f6c",
+                        "primary-fixed": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-secondary-fixed-variant": "#404754",
+                        "surface-container": "#eeeeee",
+                        "surface-dim": "#dadada",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-surface": "#1b1b1b",
+                        "background": "#f9f9f9",
+                        "on-primary-fixed": "#1b1b1b",
+                        "surface-container-low": "#f3f3f3",
+                        "outline": "#7e7576",
+                        "primary": "#000000",
+                        "on-background": "#1b1b1b",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#1b1b1b",
+                        "outline-variant": "#cfc4c5",
+                        "secondary-fixed-dim": "#c0c7d6",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f9f9f9",
+                        "secondary-container": "#dce2f3",
+                        "on-secondary-container": "#5e6572",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary": "#000000",
+                        "inverse-surface": "#303030",
+                        "on-primary-container": "#848484",
+                        "on-surface-variant": "#4c4546",
+                        "primary-container": "#1b1b1b",
+                        "on-primary": "#ffffff",
+                        "surface": "#f9f9f9",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#474747",
+                        "inverse-primary": "#c6c6c6",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#151c27",
+                        "inverse-on-surface": "#f1f1f1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "lg": "32px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "container_max": "768px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label": ["Inter"],
+                        "h3": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "h3": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9f9;
+            color: #1b1b1b;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-background border-b border-outline-variant dark:border-outline docked full-width top-0 sticky z-50 flat no shadows">
+<nav class="max-w-container_max mx-auto flex items-center justify-between px-md py-sm transition-all duration-200 ease-in-out">
+<div class="font-h3 text-h3 font-bold text-primary dark:text-on-primary-fixed tracking-tight">
+                DevBlog
+            </div>
+<div class="hidden md:flex items-center gap-md">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-primary dark:text-on-primary-fixed font-bold border-b-2 border-primary dark:border-on-primary-fixed pb-1" href="#">Articles</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Tags</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">About</a>
+</div>
+<div class="flex items-center gap-sm">
+<button class="hover:opacity-80 transition-opacity p-xs">
+<span class="material-symbols-outlined text-primary" data-icon="dark_mode">dark_mode</span>
+</button>
+</div>
+</nav>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-container_max mx-auto px-md py-xl min-h-screen">
+<!-- Header Section -->
+<header class="mb-xl">
+<h1 class="font-h1 text-h1 text-primary">Articles</h1>
+<p class="mt-sm text-on-surface-variant font-body-md">Reflections on engineering, architecture, and the craft of software development.</p>
+</header>
+<!-- Chronological Article List -->
+<div class="space-y-xl">
+<!-- Article Entry -->
+<article class="group">
+<div class="flex flex-col md:flex-row md:items-baseline gap-xs md:gap-lg">
+<time class="font-label text-label text-on-surface-variant uppercase tracking-widest whitespace-nowrap md:w-24">Oct 24, 2023</time>
+<div class="flex-1">
+<a class="block font-h2 text-h2 text-primary hover:text-on-surface-variant transition-colors duration-200" href="#">
+                            The Complexity Budget: Why Less is More in Distributed Systems
+                        </a>
+<div class="mt-xs font-body-sm text-on-tertiary-container flex gap-sm">
+<span>#distributed-systems</span>
+<span>#architecture</span>
+<span>#performance</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Article Entry -->
+<article class="group">
+<div class="flex flex-col md:flex-row md:items-baseline gap-xs md:gap-lg">
+<time class="font-label text-label text-on-surface-variant uppercase tracking-widest whitespace-nowrap md:w-24">Sep 12, 2023</time>
+<div class="flex-1">
+<a class="block font-h2 text-h2 text-primary hover:text-on-surface-variant transition-colors duration-200" href="#">
+                            Understanding LLM Latency through the Lens of Token Streaming
+                        </a>
+<div class="mt-xs font-body-sm text-on-tertiary-container flex gap-sm">
+<span>#ai</span>
+<span>#engineering</span>
+<span>#ux</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Article Entry -->
+<article class="group">
+<div class="flex flex-col md:flex-row md:items-baseline gap-xs md:gap-lg">
+<time class="font-label text-label text-on-surface-variant uppercase tracking-widest whitespace-nowrap md:w-24">Aug 05, 2023</time>
+<div class="flex-1">
+<a class="block font-h2 text-h2 text-primary hover:text-on-surface-variant transition-colors duration-200" href="#">
+                            Garbage Collection in High-Throughput Java Applications
+                        </a>
+<div class="mt-xs font-body-sm text-on-tertiary-container flex gap-sm">
+<span>#java</span>
+<span>#jvm</span>
+<span>#backend</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Article Entry -->
+<article class="group">
+<div class="flex flex-col md:flex-row md:items-baseline gap-xs md:gap-lg">
+<time class="font-label text-label text-on-surface-variant uppercase tracking-widest whitespace-nowrap md:w-24">Jul 19, 2023</time>
+<div class="flex-1">
+<a class="block font-h2 text-h2 text-primary hover:text-on-surface-variant transition-colors duration-200" href="#">
+                            Type Safety at the Edge: Leveraging Rust and WebAssembly
+                        </a>
+<div class="mt-xs font-body-sm text-on-tertiary-container flex gap-sm">
+<span>#rust</span>
+<span>#wasm</span>
+<span>#edge-computing</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Article Entry -->
+<article class="group">
+<div class="flex flex-col md:flex-row md:items-baseline gap-xs md:gap-lg">
+<time class="font-label text-label text-on-surface-variant uppercase tracking-widest whitespace-nowrap md:w-24">Jun 30, 2023</time>
+<div class="flex-1">
+<a class="block font-h2 text-h2 text-primary hover:text-on-surface-variant transition-colors duration-200" href="#">
+                            The Ghost in the Code: Debugging Race Conditions in Production
+                        </a>
+<div class="mt-xs font-body-sm text-on-tertiary-container flex gap-sm">
+<span>#debugging</span>
+<span>#concurrency</span>
+<span>#observability</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Article Entry -->
+<article class="group">
+<div class="flex flex-col md:flex-row md:items-baseline gap-xs md:gap-lg">
+<time class="font-label text-label text-on-surface-variant uppercase tracking-widest whitespace-nowrap md:w-24">May 14, 2023</time>
+<div class="flex-1">
+<a class="block font-h2 text-h2 text-primary hover:text-on-surface-variant transition-colors duration-200" href="#">
+                            Modern CSS Orchestration for Large Scale Projects
+                        </a>
+<div class="mt-xs font-body-sm text-on-tertiary-container flex gap-sm">
+<span>#css</span>
+<span>#frontend</span>
+<span>#design-systems</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Minimal Pagination/Load More -->
+<div class="mt-xl pt-lg border-t border-outline-variant flex justify-center">
+<button class="font-label text-label text-on-surface-variant hover:text-primary transition-colors flex items-center gap-xs">
+<span>VIEW ARCHIVE</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-background border-t border-outline-variant dark:border-outline mt-xl full-width bottom-0 flat no shadows">
+<div class="max-w-container_max mx-auto flex flex-col md:flex-row justify-between items-center py-lg px-md gap-sm transition-colors duration-200">
+<div class="font-h3 text-h3 font-bold text-primary dark:text-on-primary-fixed">DevBlog</div>
+<div class="flex gap-md font-label text-label">
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Privacy</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">RSS</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">GitHub</a>
+</div>
+<div class="font-label text-label text-on-surface-variant dark:text-on-tertiary-container">
+                © 2024 Developer. Built for clarity.
+            </div>
+</div>
+</footer>
+</body></html>

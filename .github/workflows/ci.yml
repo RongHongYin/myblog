@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci?schema=public
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: yarn
+          cache-dependency-path: yarn.lock
+
+      - name: Install
+        run: yarn install --frozen-lockfile
+
+      - name: Prisma generate (API)
+        run: yarn workspace @blog/api db:generate
+
+      - name: Build API
+        run: yarn workspace @blog/api build
+
+      - name: Build Web
+        run: |
+          yarn workspace @blog/web run prepare:nuxt
+          yarn workspace @blog/web build
+
+      - name: Build Admin
+        run: |
+          yarn workspace @blog/admin run prepare:nuxt
+          yarn workspace @blog/admin build

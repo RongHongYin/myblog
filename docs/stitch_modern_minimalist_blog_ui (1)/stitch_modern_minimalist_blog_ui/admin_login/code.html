@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - DevBlog Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface": "#f9f9f9",
+                    "background": "#f9f9f9",
+                    "on-secondary-fixed-variant": "#404754",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#1b1b1b",
+                    "secondary-fixed-dim": "#c0c7d6",
+                    "on-tertiary-container": "#848484",
+                    "primary-fixed": "#e2e2e2",
+                    "surface-bright": "#f9f9f9",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "surface-dim": "#dadada",
+                    "surface-container-high": "#e8e8e8",
+                    "inverse-surface": "#303030",
+                    "on-secondary-fixed": "#151c27",
+                    "on-background": "#1b1b1b",
+                    "surface-container-highest": "#e2e2e2",
+                    "inverse-on-surface": "#f1f1f1",
+                    "error-container": "#ffdad6",
+                    "outline": "#7e7576",
+                    "surface-variant": "#e2e2e2",
+                    "on-surface": "#1b1b1b",
+                    "on-primary-container": "#848484",
+                    "tertiary-fixed-dim": "#c6c6c6",
+                    "outline-variant": "#cfc4c5",
+                    "on-primary-fixed-variant": "#474747",
+                    "secondary-fixed": "#dce2f3",
+                    "on-primary-fixed": "#1b1b1b",
+                    "surface-container-low": "#f3f3f3",
+                    "secondary-container": "#dce2f3",
+                    "surface-container": "#eeeeee",
+                    "primary-container": "#1b1b1b",
+                    "on-primary": "#ffffff",
+                    "secondary": "#585f6c",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#e2e2e2",
+                    "tertiary-container": "#1b1b1b",
+                    "on-error": "#ffffff",
+                    "tertiary": "#000000",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "primary": "#000000",
+                    "surface-tint": "#5e5e5e",
+                    "inverse-primary": "#c6c6c6",
+                    "on-surface-variant": "#4c4546",
+                    "on-secondary-container": "#5e6572",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container_max": "768px",
+                    "xl": "64px",
+                    "md": "24px",
+                    "lg": "32px",
+                    "xs": "8px",
+                    "sm": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label": ["Inter"],
+                    "h3": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h2": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+            font-size: 20px;
+        }
+        body {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface selection:bg-primary-fixed-dim selection:text-primary">
+<main class="min-h-screen flex items-center justify-center p-md">
+<!-- Auth Shell Suppression: Per instructions, navigation is excluded for transactional pages -->
+<div class="w-full max-w-[420px] bg-surface-container-lowest border border-outline-variant p-lg flex flex-col items-center">
+<!-- Brand Identity Anchor -->
+<div class="mb-xl text-center">
+<h1 class="font-h3 text-h3 font-semibold text-primary tracking-tight">DevBlog Admin</h1>
+<p class="font-label text-label text-on-surface-variant mt-xs">MANAGEMENT CONSOLE</p>
+</div>
+<div class="w-full space-y-lg">
+<!-- Login Form -->
+<form action="#" class="space-y-md">
+<div class="space-y-xs">
+<label class="font-label text-label text-on-surface-variant block uppercase tracking-wider" for="email">Email</label>
+<input class="w-full border-0 border-b border-outline-variant bg-transparent py-sm px-0 text-body-md focus:ring-0 focus:border-primary transition-colors duration-200 placeholder:text-on-tertiary-container" id="email" name="email" placeholder="name@company.com" required="" type="email"/>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between items-center">
+<label class="font-label text-label text-on-surface-variant block uppercase tracking-wider" for="password">Password</label>
+<a class="font-label text-label text-on-tertiary-container hover:text-primary transition-colors" href="#">Forgot Password?</a>
+</div>
+<input class="w-full border-0 border-b border-outline-variant bg-transparent py-sm px-0 text-body-md focus:ring-0 focus:border-primary transition-colors duration-200 placeholder:text-on-tertiary-container" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+<button class="w-full bg-primary text-on-primary py-sm font-label text-label uppercase tracking-widest hover:opacity-90 active:scale-[0.98] transition-all duration-150 mt-md" type="submit">
+                        Sign In
+                    </button>
+</form>
+<div class="relative flex items-center py-sm">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-sm font-label text-label text-on-tertiary-container">OR CONTINUE WITH</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Social Authentication -->
+<div class="grid grid-cols-1 gap-sm">
+<button class="w-full border border-outline-variant bg-transparent text-on-surface py-sm flex items-center justify-center gap-xs font-label text-label uppercase tracking-widest hover:bg-surface-container-low transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+                        GitHub
+                    </button>
+</div>
+<!-- Footer Links -->
+<div class="text-center pt-md">
+<p class="font-body-sm text-body-sm text-on-tertiary-container">
+                        New to the console? 
+                        <a class="text-primary font-semibold hover:underline" href="#">Request Access</a>
+</p>
+</div>
+</div>
+<!-- Footer Compliance/Identity -->
+<div class="mt-xl flex flex-col items-center gap-sm">
+<img alt="Abstract Technical Pattern" class="w-16 h-16 grayscale opacity-20 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uhenDRbMmjcJ2w_l6ng8ohSQvoX0ap3EovHdfl8fSBckS6WVM490f96ufcOeIb7ERFbdseptls1gWuzN86fRDY9IlEfZYXauobIUydnpqOEsn-PGKk8QT8AjLG-CplS_n6RjK_KcQh4zxVcNSW1phL26pgUS0t9jHJkR929zQWKNI44GrZL62lnGu8Qn7UtT9tWOEFCYRBNtmq2t8QvaQLff_5p33nB-sTzknOw1GLXgCPSx8H4P_8GytaG"/>
+<div class="font-label text-[10px] text-on-tertiary-container tracking-[0.2em]">
+                    v2.4.0 • SECURED ENDPOINT
+                </div>
+</div>
+</div>
+</main>
+<!-- Visual Artifact for Depth -->
+<div class="fixed bottom-0 left-0 p-lg pointer-events-none">
+<div class="font-body-sm text-[10px] text-outline-variant font-mono">
+            AUTH_MODULE_ACTIVE<br/>
+            PING: 14ms
+        </div>
+</div>
+</body></html>

@@ -1,0 +1,257 @@
+/**
+ * =============================================================================
+ * 文件职责：全站「主栏内页面内容」的路由入场动效（外壳 + 内部区块阶梯）。
+ * 不控制：顶栏 stitch-header、底栏 stitch-footer、侧栏/导航条本身——它们始终在
+ *         `<main>` 外；本文件只作用于 default 布局里包住 `<slot />` 的那层 div。
+ * =============================================================================
+ *
+ * 与谁配合
+ * - DOM：`layouts/default.vue` → `<main class="stitch-main">` 内
+ *   `<div class="page-entrance" :class="{ 'page-entrance--on': pageEntranceOn }">`。
+ * - 何时动：`watch(() => route.fullPath, …)` 里 `triggerPageEntrance()`：先去掉
+ *   `page-entrance--on`，再在 `nextTick` + `requestAnimationFrame` 里加回，从而
+ *   **仅在客户端换路由时**重播；首屏 SSR 不反复开关，减轻水合闪烁。
+ * - 构建：`nuxt.config.ts` 的 `css` 数组引入本文件，全局生效。
+ *
+ * 两层动效分别控制什么
+ * 1) 外壳（`.page-entrance` / `.page-entrance--on` + `@keyframes page-entrance-shell`）
+ *    控制整块 `<slot />` 外框：从「整栏在视觉上被裁掉（只剩上方一条缝）」到
+ *    「整栏完整露出」，同时透明度 0→1。用户感知为整页主内容区自下而上「展开」。
+ * 2) 子块（`page-entrance-rise` + 各页面上的选择器）
+ *    控制主栏**内部**具体区块：相对最终位置略偏下 + 透明，再落到原位并显现；
+ *    不同子元素用不同的 `animation-delay` 形成「一个接一个」的阶梯感。
+ *
+ * 调参速查
+ * - 外壳时长/手感：下面 `.page-entrance--on` 的 `animation` 时长与 cubic-bezier。
+ * - 子块位移量：下面 `@keyframes page-entrance-rise` 里 `translate3d` 的 Y 值。
+ * - 子块谁先谁后：各选择器里的 `animation-delay`（文章页用 CSS 变量做动态偏移）。
+ */
+
+/* -----------------------------------------------------------------------------
+ * 仅在用户未开启「减少动态效果」时启用动画（与系统 prefers-reduced-motion 对齐）。
+ * ----------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /*
+   * 选择器：`.page-entrance` 且**没有** `.page-entrance--on`（路由切换后、下一帧加回类名之前）。
+   * 控制的是：这一瞬间整块主内容在屏幕上的可见性与可点击性。
+   * - opacity: 0        → 主栏 slot 区域完全透明（避免与 clip-path 闪屏不一致）。
+   * - clip-path: …100% → 等价于「从下边缘往上裁掉整块」：可视高度为 0，像卷轴尚未拉开。
+   * - pointer-events: none → 这一帧内点击不会点到正在过渡的页面（避免误触链接）。
+   */
+  .page-entrance:not(.page-entrance--on) {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    pointer-events: none;
+  }
+
+  /*
+   * 选择器：已加上 `.page-entrance--on` 的外壳 div（包住当前页的根组件）。
+   * 控制的是：整块主内容外框的**一次**入场动画（不是子元素）。
+   * - animation: page-entrance-shell … forwards → 播放外壳关键帧，结束后保持最后一帧。
+   * - pointer-events: auto → 动画播放期间及结束后主内容可交互（与上一规则成对）。
+   */
+  .page-entrance--on {
+    animation: page-entrance-shell 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    pointer-events: auto;
+  }
+
+  /*
+   * 关键帧名：page-entrance-shell（仅用于外壳 div）。
+   * from：与「无 --on」状态一致——全透明 + 自下而上整栏被裁没。
+   * to：全不透明 + clip-path 不裁切——整栏完全可见。
+   * 用户看到的效果：主内容区像从底部被「拉出来」铺开，同时渐显。
+   */
+  @keyframes page-entrance-shell {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /*
+   * 关键帧名：page-entrance-rise（被下面各页的子选择器复用）。
+   * 控制的是：某个**内部**节点相对其布局位置的轻微纵向位移 + 透明度。
+   * from：略低于最终位置（translateY 正）且透明。
+   * to：回到文档流中的自然位置且不透明。
+   * 配合 `animation-delay`：同一关键帧，不同元素错开时间 → 阶梯上浮。
+   * `backwards`：delay 期间保持 from 状态，避免 delay 内先闪一下成稿样式。
+   */
+  @keyframes page-entrance-rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 1.5rem, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  /*
+   * --- 通用内页：根为 `.stitch-content`、且不是文章列表 ---
+   * 典型页面：`pages/links.vue`、`pages/search.vue`、文章详情/分类/标签等带版心
+   * 的页面（模板最外层常为 `<div class="stitch-content">`）。
+   * 选择器含义：`.stitch-content` 的**直接子元素**第 1～10 个，依次套同一套 rise 动画，
+   * 仅 `animation-delay` 递增（0.125s 起每档 +0.05s）。
+   * 控制的是：例如「页内第一个 section、第二个 section…」整块依次轻微上浮入场；
+   * 超过 10 个直接子节点时，第 11 个及以后本文件不再单独写 delay（无阶梯规则）。
+   * `:not(.articles-route)`：文章列表 `pages/articles.vue` 根节点同时带
+   * `stitch-content articles-route`，走下面专用规则，避免整块容器再被这里 nth 扫一遍。
+   */
+  .page-entrance--on .stitch-content:not(.articles-route) > *:nth-child(1) {
+    animation: page-entrance-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.125s;
+  }
+  .page-entrance--on .stitch-content:not(.articles-route) > *:nth-child(2) {
+    animation: page-entrance-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.175s;
+  }
+  .page-entrance--on .stitch-content:not(.articles-route) > *:nth-child(3) {
+    animation: page-entrance-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.225s;
+  }
+  .page-entrance--on .stitch-content:not(.articles-route) > *:nth-child(4) {
+    animation: page-entrance-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.275s;
+  }
+  .page-entrance--on .stitch-content:not(.articles-route) > *:nth-child(5) {
+    animation: page-entrance-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.325s;
+  }
+  .page-entrance--on .stitch-content:not(.articles-route) > *:nth-child(6) {
+    animation: page-entrance-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.375s;
+  }
+  .page-entrance--on .stitch-content:not(.articles-route) > *:nth-child(7) {
+    animation: page-entrance-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.425s;
+  }
+  .page-entrance--on .stitch-content:not(.articles-route) > *:nth-child(8) {
+    animation: page-entrance-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.475s;
+  }
+  .page-entrance--on .stitch-content:not(.articles-route) > *:nth-child(9) {
+    animation: page-entrance-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.525s;
+  }
+  .page-entrance--on .stitch-content:not(.articles-route) > *:nth-child(10) {
+    animation: page-entrance-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.575s;
+  }
+
+  /*
+   * --- 首页：`pages/index.vue` ---
+   * 根节点是 `<div class="home-wrap">`，**没有**包一层 `.stitch-content`，所以单独写规则。
+   * :nth-child(1)：当前模板下为整块 `<section class="hero">`（标题、副文案、CTA 所在区域）
+   * 作为**一个整体**做 rise 动画。
+   * :nth-child(2)：若日后在 `.home-wrap` 下增加第二个直接子节点（例如第二屏 section），
+   * 会较 Hero 略晚入场；当前仓库首页仅一节 Hero，第二档选择器暂无匹配元素。
+   */
+  .page-entrance--on .home-wrap > *:nth-child(1) {
+    animation: page-entrance-rise 0.88s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.125s;
+  }
+  .page-entrance--on .home-wrap > *:nth-child(2) {
+    animation: page-entrance-rise 0.88s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.2s;
+  }
+
+  /*
+   * --- 文章列表：`pages/articles.vue`（根：`<div class="stitch-content articles-route">`）---
+   * 以下每条规则对应模板里**具体 UI 片段**的入场时机与节奏。
+   */
+
+  /* 置顶区域上方的小标题文案（类名 `.pinned-title`，如「置顶」字样那一行）。 */
+  .page-entrance--on .articles-route .pinned-title {
+    animation: page-entrance-rise 0.88s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.15s;
+  }
+
+  /*
+   * 置顶列表里每一行（`.pinned-li`）。模板里用 `:style="{ '--anim-i': index }"` 注入序号，
+   * 控制的是：第 0 条、第 1 条…置顶项的 `animation-delay` 线性递增，形成列表向下「波纹」。
+   */
+  .page-entrance--on .articles-route .pinned-li {
+    animation: page-entrance-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(0.225s + var(--anim-i, 0) * 0.06s);
+  }
+
+  /*
+   * 选择器拆开读（从左到右，像地址一样越来越具体）：
+   * - `.page-entrance--on`：只有布局给主内容区打上「入场中」类名时才生效；换页时会先关掉再打开，
+   *   用来重新播放入场，避免动画绑在永远存在的元素上却不重播。
+   * - `.articles-route`：文章列表页根节点上的类（`pages/articles.vue`），避免误伤别的 `.stream`。
+   * - `.stream`：列表外层的容器，包住多条文章卡片。
+   * - `.entry`：单条文章对应的那块 DOM（常见是 `<article class="entry">`）。
+   * - `.entry--stagger-in`：**修饰类**，只有组件决定「这一屏要逐条蹦出来」时才加上；没这个类时
+   *   下面两条声明不会匹配，列表条目保持静态，避免和别的列表复用样式冲突。
+   *
+   * `animation: page-entrance-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;` 各段含义：
+   * - `page-entrance-rise`：用本文件前面定义的 `@keyframes`，效果是「从略低一点的位置轻微上移 +
+   *   从透明变不透明」——通俗说就是每条卡片**轻轻往上浮一下同时渐显**，不是横飞、不是缩放。
+   * - `0.82s`：单条卡片自己这一下动画**从头到尾**的时长；数字越大，单条越「拖沓」。
+   * - `cubic-bezier(0.22, 1, 0.36, 1)`：速度曲线（缓动）：开头稍快、结尾更柔和地收住，
+   *   通俗说就是**先动起来再慢慢就位**，比线性匀速更自然。
+   * - `backwards`：在「等待 delay 的那段时间」里，浏览器先按动画的**第一帧**显示（偏低、透明），
+   *   通俗说就是**到点之前别先露成最终样子再跳**，避免闪一下完整卡片再动画。
+   *
+   * `animation-delay: calc(0.325s + var(--entry-i, 0) * 0.053s);` 各段含义：
+   * - 整体：先等一小段时间再开始播 `page-entrance-rise`，用来和置顶区错开节奏。
+   * - `0.325s`：**基底等待**：第 0 条（`--entry-i` 为 0）也至少晚这么久再动，让置顶标题/置顶行
+   *   先演完一部分，列表再跟上。
+   * - `var(--entry-i, 0)`：组件在元素上写的 CSS 变量，表示「我是第几条」；没写时当 0。
+   * - `* 0.053s`：每大一个序号就多等这么久——通俗说就是**第 2 条比第 1 条晚一点动、第 3 条再晚一点**，
+   *   形成从上到下的「波纹 / 阶梯」，而不是一整块一起动。
+   * - `calc(...)`：把「固定垫底时间」和「按条数递增的时间」加在一起算出最终等待多久。
+   * 变量谁写的：`components/blog/ArticleStream.vue` 在 `staggerEntrance` 为 true 时给每条
+   * `article` 设 `--entry-i: Math.min(idx, 16)`——索引超过 16 的条目与第 16 条同一 delay，
+   * 避免文章特别多时后面几条要等很久才动。
+   */
+  .page-entrance--on .articles-route .stream .entry.entry--stagger-in {
+    animation: page-entrance-rise 0.82s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(0.325s + var(--entry-i, 0) * 0.053s);
+  }
+
+  /* 列表底部「浏览归档」等横条（`.archive-bar`），故意排在列表阶梯之后较晚出现。 */
+  .page-entrance--on .articles-route .archive-bar {
+    animation: page-entrance-rise 0.88s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 0.425s;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * 系统或浏览器设置「减少动态效果」：强制静态、可访问性优先。
+ * ----------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /*
+   * 无论是否带 `page-entrance--on`，外壳都不再做 clip/opacity 动画。
+   * 控制的是：主内容始终全宽全高可见、可点击；避免用户因动画眩晕或无法及时阅读。
+   */
+  .page-entrance:not(.page-entrance--on),
+  .page-entrance--on {
+    opacity: 1 !important;
+    clip-path: none !important;
+    pointer-events: auto !important;
+    animation: none !important;
+  }
+
+  /*
+   * 关闭所有已声明的子块 rise 动画，并把可能卡在动画中间帧的 opacity/transform 复位。
+   * `.stream .entry` 此处不加 `.entry--stagger-in`：保证即使用户中途改系统设置，
+   * 未带修饰类的条目也不会残留 transform。
+   */
+  .page-entrance .stitch-content > *,
+  .page-entrance .home-wrap > *,
+  .page-entrance .articles-route .pinned-title,
+  .page-entrance .articles-route .pinned-li,
+  .page-entrance .articles-route .stream .entry,
+  .page-entrance .articles-route .archive-bar {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

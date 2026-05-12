@@ -1,0 +1,23 @@
+{
+  "name": "blog-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "yarn@1.22.22",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "postinstall": "yarn workspace @blog/admin run prepare:nuxt && yarn workspace @blog/web run prepare:nuxt",
+    "ci": "yarn workspace @blog/api run db:generate && yarn workspace @blog/api build && yarn workspace @blog/web run prepare:nuxt && yarn workspace @blog/web build && yarn workspace @blog/admin run prepare:nuxt && yarn workspace @blog/admin build",
+    "dev:web": "yarn workspace @blog/web dev",
+    "dev:admin": "yarn workspace @blog/admin dev",
+    "dev:api": "yarn workspace @blog/api start:dev",
+    "dev": "concurrently \"yarn dev:web\" \"yarn dev:admin\" \"yarn dev:api\"",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#7e7576",
+                    "inverse-on-surface": "#f1f1f1",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e2e2e2",
+                    "on-secondary-fixed": "#151c27",
+                    "on-background": "#1b1b1b",
+                    "inverse-surface": "#303030",
+                    "surface-container-high": "#e8e8e8",
+                    "surface-dim": "#dadada",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "primary-fixed": "#e2e2e2",
+                    "surface-bright": "#f9f9f9",
+                    "secondary-fixed-dim": "#c0c7d6",
+                    "on-tertiary-container": "#848484",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#1b1b1b",
+                    "surface": "#f9f9f9",
+                    "background": "#f9f9f9",
+                    "on-secondary-fixed-variant": "#404754",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#5e6572",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#5e5e5e",
+                    "inverse-primary": "#c6c6c6",
+                    "on-surface-variant": "#4c4546",
+                    "tertiary": "#000000",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "primary": "#000000",
+                    "tertiary-container": "#1b1b1b",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "secondary": "#585f6c",
+                    "secondary-container": "#dce2f3",
+                    "surface-container": "#eeeeee",
+                    "primary-container": "#1b1b1b",
+                    "surface-container-low": "#f3f3f3",
+                    "on-primary-fixed-variant": "#474747",
+                    "secondary-fixed": "#dce2f3",
+                    "on-primary-fixed": "#1b1b1b",
+                    "tertiary-fixed-dim": "#c6c6c6",
+                    "outline-variant": "#cfc4c5",
+                    "surface-variant": "#e2e2e2",
+                    "on-surface": "#1b1b1b",
+                    "on-primary-container": "#848484"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "64px",
+                    "md": "24px",
+                    "lg": "32px",
+                    "xs": "8px",
+                    "sm": "16px",
+                    "container_max": "768px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h2": ["Inter"],
+                    "label": ["Inter"],
+                    "h3": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #f1f1f1;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-on-primary-container selection:text-primary">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-background docked full-width top-0 sticky z-50 border-b border-outline-variant dark:border-outline transition-all duration-200 ease-in-out">
+<div class="max-w-container_max mx-auto flex items-center justify-between px-md py-sm">
+<div class="font-h3 text-h3 font-bold text-primary dark:text-on-primary-fixed tracking-tight">DevBlog</div>
+<div class="hidden md:flex items-center gap-md">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Articles</a>
+<a class="font-body-md text-body-md text-primary dark:text-on-primary-fixed font-bold border-b-2 border-primary dark:border-on-primary-fixed pb-1" href="#">Tags</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">About</a>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary dark:text-on-primary-fixed hover:opacity-80 cursor-pointer transition-opacity" data-icon="dark_mode">dark_mode</span>
+</div>
+</div>
+</nav>
+<main class="max-w-container_max mx-auto px-md py-xl space-y-xl">
+<!-- Hero / Header Section -->
+<header class="space-y-sm text-center">
+<h1 class="font-h1 text-h1 text-on-primary-fixed">Links</h1>
+<p class="text-on-tertiary-container font-body-lg text-body-lg">A curated collection of my digital footprint and blogs I find insightful.</p>
+<div class="mt-lg border border-outline/20 rounded-xl overflow-hidden aspect-[1.34]">
+<img alt="Curated links and developer resources" class="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0uhenDRbMmjcJ2w_l6ng8ohSQvoX0ap3EovHdfl8fSBckS6WVM490f96ufcOeIb7ERFbdseptls1gWuzN86fRDY9IlEfZYXauobIUydnpqOEsn-PGKk8QT8AjLG-CplS_n6RjK_KcQh4zxVcNSW1phL26pgUS0t9jHJkR929zQWKNI44GrZL62lnGu8Qn7UtT9tWOEFCYRBNtmq2t8QvaQLff_5p33nB-sTzknOw1GLXgCPSx8H4P_8GytaG"/>
+</div>
+</header>
+<!-- Socials Section -->
+<section class="space-y-lg">
+<div class="flex items-center gap-sm">
+<div class="h-[1px] flex-grow bg-outline/20"></div>
+<h2 class="font-h2 text-h2 text-on-primary-fixed px-sm">Socials</h2>
+<div class="h-[1px] flex-grow bg-outline/20"></div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-sm">
+<!-- GitHub Card -->
+<a class="group flex flex-col items-center justify-center p-lg border border-outline/20 rounded-lg hover:border-outline transition-all duration-200 hover:bg-white/[0.02]" href="https://github.com">
+<span class="material-symbols-outlined text-[32px] text-on-primary-fixed mb-xs group-hover:scale-110 transition-transform" data-icon="code">code</span>
+<span class="font-h3 text-h3 text-on-primary-fixed group-hover:text-white transition-colors">GitHub</span>
+</a>
+<!-- Bilibili Card -->
+<a class="group flex flex-col items-center justify-center p-lg border border-outline/20 rounded-lg hover:border-outline transition-all duration-200 hover:bg-white/[0.02]" href="https://bilibili.com">
+<span class="material-symbols-outlined text-[32px] text-on-primary-fixed mb-xs group-hover:scale-110 transition-transform" data-icon="video_library">video_library</span>
+<span class="font-h3 text-h3 text-on-primary-fixed group-hover:text-white transition-colors">Bilibili</span>
+</a>
+<!-- Douyin Card -->
+<a class="group flex flex-col items-center justify-center p-lg border border-outline/20 rounded-lg hover:border-outline transition-all duration-200 hover:bg-white/[0.02]" href="https://douyin.com">
+<span class="material-symbols-outlined text-[32px] text-on-primary-fixed mb-xs group-hover:scale-110 transition-transform" data-icon="camera">camera</span>
+<span class="font-h3 text-h3 text-on-primary-fixed group-hover:text-white transition-colors">Douyin</span>
+</a>
+</div>
+</section>
+<!-- Blogroll Section -->
+<section class="space-y-lg">
+<div class="flex items-center gap-sm">
+<div class="h-[1px] flex-grow bg-outline/20"></div>
+<h2 class="font-h2 text-h2 text-on-primary-fixed px-sm">Blogroll</h2>
+<div class="h-[1px] flex-grow bg-outline/20"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+<!-- Blog 1 -->
+<div class="p-sm border border-outline/20 rounded hover:border-outline/40 transition-colors flex flex-col justify-between">
+<div>
+<h4 class="font-h3 text-h3 text-on-primary-fixed mb-xs">Overreacted</h4>
+<p class="text-on-tertiary-container font-body-sm text-body-sm mb-sm">A personal blog by Dan Abramov.</p>
+</div>
+<a class="text-on-primary-fixed font-label text-label hover:underline inline-flex items-center gap-xs" href="#">
+                        Visit Site <span class="material-symbols-outlined text-[14px]" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+<!-- Blog 2 -->
+<div class="p-sm border border-outline/20 rounded hover:border-outline/40 transition-colors flex flex-col justify-between">
+<div>
+<h4 class="font-h3 text-h3 text-on-primary-fixed mb-xs">Josh W. Comeau</h4>
+<p class="text-on-tertiary-container font-body-sm text-body-sm mb-sm">Interactive tutorials on React, CSS, and animation.</p>
+</div>
+<a class="text-on-primary-fixed font-label text-label hover:underline inline-flex items-center gap-xs" href="#">
+                        Visit Site <span class="material-symbols-outlined text-[14px]" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+<!-- Blog 3 -->
+<div class="p-sm border border-outline/20 rounded hover:border-outline/40 transition-colors flex flex-col justify-between">
+<div>
+<h4 class="font-h3 text-h3 text-on-primary-fixed mb-xs">The Pragmatic Engineer</h4>
+<p class="text-on-tertiary-container font-body-sm text-body-sm mb-sm">Insights on software engineering and management.</p>
+</div>
+<a class="text-on-primary-fixed font-label text-label hover:underline inline-flex items-center gap-xs" href="#">
+                        Visit Site <span class="material-symbols-outlined text-[14px]" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+<!-- Blog 4 -->
+<div class="p-sm border border-outline/20 rounded hover:border-outline/40 transition-colors flex flex-col justify-between">
+<div>
+<h4 class="font-h3 text-h3 text-on-primary-fixed mb-xs">Kent C. Dodds</h4>
+<p class="text-on-tertiary-container font-body-sm text-body-sm mb-sm">Testing, React, and general web development mastery.</p>
+</div>
+<a class="text-on-primary-fixed font-label text-label hover:underline inline-flex items-center gap-xs" href="#">
+                        Visit Site <span class="material-symbols-outlined text-[14px]" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Minimal Contact CTA -->
+<section class="py-xl text-center border-t border-outline/10">
+<p class="text-on-tertiary-container font-body-md text-body-md mb-md">Want to be added to the blogroll?</p>
+<a class="inline-flex items-center px-lg py-sm bg-on-primary-fixed text-primary font-bold rounded-full hover:opacity-90 transition-opacity" href="mailto:hello@example.com">
+                Send a request
+            </a>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-background full-width bottom-0 border-t border-outline-variant dark:border-outline mt-xl transition-colors duration-200">
+<div class="max-w-container_max mx-auto flex flex-col md:flex-row justify-between items-center py-lg px-md gap-sm">
+<div class="font-h3 text-h3 font-bold text-primary dark:text-on-primary-fixed">DevBlog</div>
+<p class="font-label text-label text-on-surface-variant dark:text-on-tertiary-container">© 2024 Developer. Built for clarity.</p>
+<div class="flex gap-md">
+<a class="font-label text-label text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Privacy</a>
+<a class="font-label text-label text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">RSS</a>
+<a class="font-label text-label text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">GitHub</a>
+</div>
+</div>
+</footer>
+</body></html>

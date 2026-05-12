@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  slug      String   @unique
+  posts     Post[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Post {
+  id          Int        @id @default(autoincrement())
+  title       String
+  slug        String     @unique
+  summary     String?
+  content     String
+  status      String     @default("draft")
+  publishedAt DateTime?
+  // pinnedWeight: null = 不置顶；数字越大越靠前，默认置顶为 1
+  pinnedWeight Int?
+  categoryId  Int?
+  category    Category?  @relation(fields: [categoryId], references: [id])
+  tags        PostTag[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Tag {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  slug      String    @unique
+  posts     PostTag[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model PostTag {
+  postId Int
+  tagId  Int
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag    Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+}
+
+// 单行站点配置：固定 id=1，data 为 JSON（文案与主题种子色）
+model SiteSettings {
+  id        Int      @id
+  data      Json     @default("{}")
+  updatedAt DateTime @updatedAt
+}
+
+// 友链：站点名称、链接、简介、展示域名、头像
+model FriendLink {
+  id            Int      @id @default(autoincrement())
+  siteName      String
+  siteUrl       String
+  summary       String   @default("")
+  displayDomain String
+  avatarUrl     String   @default("")
+  weight        Int      @default(1)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

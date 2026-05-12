@@ -1,0 +1,12 @@
+/* 放在 highlight.js 之后加载：代码块、kbd 等与正文统一为苹方 */
+pre,
+code,
+kbd,
+samp,
+.hljs {
+  font-family: var(--font-sans);
+}
+
+.hljs span {
+  font-family: inherit;
+}

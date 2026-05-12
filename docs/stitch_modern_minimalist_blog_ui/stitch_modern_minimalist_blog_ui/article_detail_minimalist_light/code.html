@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#c0c7d6",
+                        "surface-container": "#eeeeee",
+                        "secondary-container": "#dce2f3",
+                        "surface-dim": "#dadada",
+                        "on-tertiary-container": "#848484",
+                        "on-tertiary": "#ffffff",
+                        "background": "#f9f9f9",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "primary": "#000000",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "on-secondary-fixed": "#151c27",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-surface-variant": "#4c4546",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#303030",
+                        "secondary-fixed": "#dce2f3",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#5e6572",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-variant": "#e2e2e2",
+                        "surface": "#f9f9f9",
+                        "surface-container-low": "#f3f3f3",
+                        "surface-container-highest": "#e2e2e2",
+                        "outline": "#7e7576",
+                        "on-surface": "#1b1b1b",
+                        "inverse-on-surface": "#f1f1f1",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#5e5e5e",
+                        "primary-fixed": "#e2e2e2",
+                        "outline-variant": "#cfc4c5",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-error": "#ffffff",
+                        "on-background": "#1b1b1b",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f9f9f9",
+                        "secondary": "#585f6c",
+                        "tertiary": "#000000",
+                        "surface-container-high": "#e8e8e8",
+                        "on-primary-fixed-variant": "#474747",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#c6c6c6",
+                        "on-secondary-fixed-variant": "#404754",
+                        "tertiary-container": "#1b1b1b",
+                        "primary-container": "#1b1b1b",
+                        "on-primary-container": "#848484"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "32px",
+                        "container_max": "768px",
+                        "md": "24px",
+                        "sm": "16px",
+                        "xs": "8px",
+                        "xl": "64px"
+                    },
+                    "fontFamily": {
+                        "label": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h3": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "h3": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        body {
+            background-color: #f9f9f9;
+            color: #1b1b1b;
+            -webkit-font-smoothing: antialiased;
+        }
+        pre {
+            scrollbar-width: thin;
+            scrollbar-color: #cfc4c5 transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopNavBar -->
+<header class="bg-surface docked full-width top-0 sticky z-50 border-b border-outline-variant transition-all duration-200 ease-in-out">
+<div class="max-w-container_max mx-auto flex items-center justify-between px-md py-sm">
+<div class="font-h3 text-h3 font-bold text-primary tracking-tight">DevBlog</div>
+<nav class="hidden md:flex items-center gap-md">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="#">Home</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1 transition-colors hover:opacity-80 transition-opacity" href="#">Articles</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="#">Tags</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors hover:opacity-80 transition-opacity" href="#">About</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity" data-icon="dark_mode">dark_mode</button>
+</div>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="max-w-container_max mx-auto px-md py-xl">
+<!-- Article Header -->
+<header class="mb-xl">
+<div class="flex items-center gap-xs mb-sm">
+<span class="font-label text-label text-on-surface-variant uppercase tracking-wider">Engineering</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label text-label text-on-surface-variant">March 24, 2024</span>
+</div>
+<h1 class="font-h1 text-h1 text-on-surface mb-sm">Architecting Scalable Microservices with Modern Design Patterns</h1>
+<div class="flex items-center gap-sm text-on-surface-variant">
+<span class="flex items-center gap-xs font-label text-label">
+<span class="material-symbols-outlined" style="font-size: 16px;">schedule</span>
+                    12 min read
+                </span>
+<span class="flex items-center gap-xs font-label text-label">
+<span class="material-symbols-outlined" style="font-size: 16px;">visibility</span>
+                    2.4k views
+                </span>
+</div>
+</header>
+<!-- Featured Image -->
+<figure class="mb-xl">
+<img alt="Architecture diagram of microservices" class="w-full h-auto rounded-lg border border-outline-variant" src="https://lh3.googleusercontent.com/aida/ADBb0uhenDRbMmjcJ2w_l6ng8ohSQvoX0ap3EovHdfl8fSBckS6WVM490f96ufcOeIb7ERFbdseptls1gWuzN86fRDY9IlEfZYXauobIUydnpqOEsn-PGKk8QT8AjLG-CplS_n6RjK_KcQh4zxVcNSW1phL26pgUS0t9jHJkR929zQWKNI44GrZL62lnGu8Qn7UtT9tWOEFCYRBNtmq2t8QvaQLff_5p33nB-sTzknOw1GLXgCPSx8H4P_8GytaG"/>
+<figcaption class="mt-xs text-center font-label text-label text-on-surface-variant">Figure 1: High-level overview of the event-driven synchronization layer.</figcaption>
+</figure>
+<!-- Article Content -->
+<article class="space-y-lg">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                As software ecosystems evolve, the complexity of managing distributed systems grows exponentially. The transition from monolithic architectures to microservices isn't just about breaking down code; it's about fundamentally rethinking how data flows across the network and how services maintain autonomy while staying synchronized.
+            </p>
+<h2 class="font-h2 text-h2 text-on-surface pt-sm">The Challenge of Distributed State</h2>
+<p class="font-body-md text-body-md text-on-surface">
+                One of the most persistent hurdles in microservice design is the "Dual Write" problem. When a service needs to update its local database and simultaneously notify other services via a message broker, ensuring atomicity becomes a non-trivial task. Traditional distributed transactions (2PC) often introduce latency and tight coupling that defeat the purpose of microservices.
+            </p>
+<h3 class="font-h3 text-h3 text-on-surface pt-xs">Transactional Outbox Pattern</h3>
+<p class="font-body-md text-body-md text-on-surface">
+                The Transactional Outbox pattern provides a resilient solution. Instead of trying to write to two different systems, the service writes the event to a dedicated "Outbox" table within its own database as part of the same local transaction.
+            </p>
+<!-- Code Block -->
+<div class="bg-surface-container rounded-lg border border-outline-variant overflow-hidden my-lg">
+<div class="flex items-center justify-between px-md py-xs bg-surface-container-high border-b border-outline-variant">
+<span class="font-label text-label text-on-surface-variant">repository.go</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="content_copy">content_copy</button>
+</div>
+<pre class="p-md font-mono text-body-sm text-on-surface overflow-x-auto"><code>func (r *OrderRepo) CreateOrder(ctx context.Context, order Order) error {
+    return r.db.WithTransaction(ctx, func(tx *sql.Tx) error {
+        // 1. Save the order
+        if err := r.saveOrder(tx, order); err != nil {
+            return err
+        }
+
+        // 2. Save the event in the outbox
+        event := OrderCreatedEvent{OrderID: order.ID}
+        if err := r.saveToOutbox(tx, event); err != nil {
+            return err
+        }
+
+        return nil
+    })
+}</code></pre>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+                This approach ensures that either both the order and the event are saved, or neither is. A separate relay service then polls the outbox and publishes the messages to the broker, guaranteeing at-least-once delivery.
+            </p>
+<h2 class="font-h2 text-h2 text-on-surface pt-sm">Embracing Eventual Consistency</h2>
+<p class="font-body-md text-body-md text-on-surface">
+                In a highly scalable system, strict consistency is often an expensive luxury. By embracing eventual consistency, services can operate independently, reducing the blast radius of failures. Using a Saga pattern (either Orchestration or Choreography) allows us to manage long-running business processes across multiple service boundaries without locking resources.
+            </p>
+<blockquote class="border-l-4 border-primary pl-lg py-sm italic font-body-lg text-body-lg text-on-surface-variant bg-surface-container-low rounded-r-lg">
+                "The goal of a well-architected system is not to avoid failure, but to design a system that can recover gracefully and remain functional under partial failure conditions."
+            </blockquote>
+<h3 class="font-h3 text-h3 text-on-surface pt-xs">Monitoring and Observability</h3>
+<p class="font-body-md text-body-md text-on-surface">
+                Distributed systems are notoriously difficult to debug. Without centralized logging and distributed tracing, you are essentially flying blind. Implementing OpenTelemetry and structured logging is no longer optional—it is a foundational requirement for any production-grade microservice ecosystem.
+            </p>
+</article>
+<!-- Post-Article Navigation/Tags -->
+<div class="mt-xl pt-lg border-t border-outline-variant flex flex-wrap gap-xs">
+<span class="px-sm py-xs bg-surface-container-high text-on-surface rounded-full font-label text-label border border-outline-variant">#microservices</span>
+<span class="px-sm py-xs bg-surface-container-high text-on-surface rounded-full font-label text-label border border-outline-variant">#go</span>
+<span class="px-sm py-xs bg-surface-container-high text-on-surface rounded-full font-label text-label border border-outline-variant">#architecture</span>
+<span class="px-sm py-xs bg-surface-container-high text-on-surface rounded-full font-label text-label border border-outline-variant">#distributed-systems</span>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface full-width bottom-0 border-t border-outline-variant mt-xl">
+<div class="max-w-container_max mx-auto flex flex-col md:flex-row justify-between items-center py-lg px-md gap-sm">
+<div class="font-h3 text-h3 font-bold text-primary">DevBlog</div>
+<div class="flex gap-md">
+<a class="font-label text-label text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-label text-label text-on-surface-variant hover:text-primary transition-colors" href="#">RSS</a>
+<a class="font-label text-label text-on-surface-variant hover:text-primary transition-colors" href="#">GitHub</a>
+</div>
+<p class="font-label text-label text-on-surface-variant">© 2024 Developer. Built for clarity.</p>
+</div>
+</footer>
+</body></html>

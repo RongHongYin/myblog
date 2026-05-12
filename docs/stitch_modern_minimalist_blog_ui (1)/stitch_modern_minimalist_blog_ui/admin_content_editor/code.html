@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f1f1f1",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#c6c6c6",
+                    "on-primary-container": "#848484",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "on-tertiary-fixed": "#1b1b1b",
+                    "primary": "#000000",
+                    "on-secondary-fixed-variant": "#404754",
+                    "surface-bright": "#f9f9f9",
+                    "surface-container-high": "#e8e8e8",
+                    "secondary-fixed-dim": "#c0c7d6",
+                    "on-background": "#1b1b1b",
+                    "on-tertiary-container": "#848484",
+                    "inverse-primary": "#c6c6c6",
+                    "secondary-container": "#dce2f3",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#5e5e5e",
+                    "surface-container-highest": "#e2e2e2",
+                    "background": "#f9f9f9",
+                    "on-surface": "#1b1b1b",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#eeeeee",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#151c27",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#dadada",
+                    "surface-container-low": "#f3f3f3",
+                    "on-surface-variant": "#4c4546",
+                    "on-secondary-container": "#5e6572",
+                    "tertiary-container": "#1b1b1b",
+                    "primary-container": "#1b1b1b",
+                    "surface": "#f9f9f9",
+                    "secondary": "#585f6c",
+                    "tertiary": "#000000",
+                    "on-primary-fixed": "#1b1b1b",
+                    "surface-variant": "#e2e2e2",
+                    "primary-fixed": "#e2e2e2",
+                    "on-primary-fixed-variant": "#474747",
+                    "secondary-fixed": "#dce2f3",
+                    "outline": "#7e7576",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#cfc4c5",
+                    "inverse-surface": "#303030",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#e2e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container_max": "768px",
+                    "xs": "8px",
+                    "xl": "64px",
+                    "sm": "16px",
+                    "md": "24px",
+                    "lg": "32px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "label": ["Inter"],
+                    "h3": ["Inter"],
+                    "h2": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-md": ["Inter"],
+                    "mono": ["JetBrains Mono", "monospace"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 right-0 z-50 flex justify-between items-center h-16 px-lg w-full bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-md grow">
+<a class="flex items-center gap-xs text-secondary hover:text-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">arrow_back</span>
+<span class="font-label text-label">Back to Posts</span>
+</a>
+<div class="h-6 w-[1px] bg-outline-variant mx-sm"></div>
+<input class="bg-transparent border-none focus:ring-0 font-h2 text-h2 text-on-background placeholder:text-outline-variant w-full" placeholder="Article Title" type="text" value="Architecting Scalable Microservices with Rust"/>
+</div>
+<div class="flex items-center gap-md">
+<span class="font-label text-label text-on-surface-variant hidden md:block">Saved 2m ago</span>
+<button class="px-md py-xs border border-outline text-on-background hover:bg-surface-container-low transition-all duration-150 font-label text-label rounded">
+                Quick Draft
+            </button>
+<button class="px-lg py-xs bg-primary text-on-primary hover:opacity-90 transition-all duration-150 font-label text-label rounded">
+                Publish
+            </button>
+<div class="flex items-center gap-sm ml-sm">
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary transition-colors">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Main Editor Interface -->
+<main class="flex h-full pt-16">
+<!-- Left Pane: Markdown Editor -->
+<section class="w-1/2 h-full flex flex-col border-r border-outline-variant bg-surface-container-lowest">
+<div class="px-lg py-sm border-b border-outline-variant flex items-center justify-between">
+<span class="font-label text-label text-secondary uppercase tracking-widest">Markdown Editor</span>
+<div class="flex gap-sm">
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary">format_bold</span>
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary">format_italic</span>
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary">code</span>
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary">link</span>
+</div>
+</div>
+<textarea class="flex-1 w-full p-lg font-mono text-body-md bg-transparent border-none focus:ring-0 resize-none hide-scrollbar text-on-surface-variant leading-relaxed" spellcheck="false"># Introduction to High-Performance Microservices
+
+The transition from monolithic architectures to microservices is not merely a structural change—it's a paradigm shift in how we manage complexity and state. When building these distributed systems, language choice becomes a critical factor for both developer velocity and runtime efficiency.
+
+## Why Rust for Microservices?
+
+Rust offers a unique value proposition:
+- **Memory Safety**: No garbage collection overhead while preventing segfaults.
+- **Concurrency**: Fearless concurrency patterns that scale across threads.
+- **Performance**: Comparable to C++ but with modern tooling.</textarea></section></main></body></html>

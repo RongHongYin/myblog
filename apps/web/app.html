@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html {{ HTML_ATTRS }}>
+  <head>
+    {{ HEAD }}
+    <style>
+      #nuxt-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        background: #fafafa;
+        transition: opacity 0.58s ease, visibility 0.58s ease;
+      }
+      html.dark #nuxt-splash {
+        background: #121212;
+      }
+      #nuxt-splash.nuxt-splash--out {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #nuxt-splash .nuxt-splash-ring {
+        box-sizing: border-box;
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 2px solid #c4c4c4;
+        border-top-color: #1b1b1b;
+        border-radius: 50%;
+        animation: nuxt-splash-spin 0.72s linear infinite;
+      }
+      html.dark #nuxt-splash .nuxt-splash-ring {
+        border-color: #444;
+        border-top-color: #f1f1f1;
+      }
+      @keyframes nuxt-splash-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #nuxt-splash .nuxt-splash-ring {
+          animation: none;
+          opacity: 0.85;
+        }
+        #nuxt-splash.nuxt-splash--out {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body {{ BODY_ATTRS }}>
+    <noscript>
+      <style>
+        #nuxt-splash {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <div id="nuxt-splash" aria-live="polite" aria-busy="true" aria-label="页面加载中">
+      <span class="nuxt-splash-ring" aria-hidden="true"></span>
+    </div>
+    {{ APP }}
+  </body>
+</html>
